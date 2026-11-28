@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#10182b"><title>Остров хранителей: Эволюция</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+ <header><div><div class="eyebrow">МИР МАГИИ</div><h1>Остров хранителей</h1></div><div class="currency">✦ <b id="gold">0</b></div></header>
+ <section class="island-wrap"><div class="sky-glow"></div><canvas id="scene"></canvas><div class="wave-pill">ВОЛНА <b id="wave">1</b></div><div class="base-hp"><span>Башня</span><div class="hp-track"><i id="towerbar"></i></div><b id="towerhp">100/100</b></div><div class="hint" id="battlehint">Хранители защищают остров!</div></section>
+ <section class="stats"><div><small>УРОВЕНЬ ОСТРОВА</small><b id="level">1</b></div><div><small>СИЛА КОМАНДЫ</small><b id="power">10</b></div><div><small>ПОБЕДЫ</small><b id="wins">0</b></div></section>
+ <section class="panel"><div class="section-head"><div><small>ТВОЯ КОМАНДА</small><h2>Хранители</h2></div><button class="primary" id="summon">Призвать · 25 ✦</button></div><div class="slots" id="slots"></div><p class="muted">Перетащи одинаковых хранителей друг на друга, чтобы объединить их и открыть новую эволюцию.</p></section>
+ <section class="actions"><button id="upgrade">⬆ Улучшить башню <span id="upgradecost">50 ✦</span></button><button id="spell">✧ Магический удар <span>Бесплатно</span></button></section>
+ <section class="panel log-panel"><div class="section-head"><h2>Путь хранителя</h2><button class="ghost" id="sound">Звук: выкл.</button></div><div id="log">Остров пробуждается. Призови первого хранителя!</div></section>
+ <footer>Прогресс сохраняется на этом устройстве · MVP</footer>
+</div><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script src="game.js"></script>
+</body></html>
