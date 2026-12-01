@@ -12,7 +12,8 @@ expert:{...services.business,name:'Личный бренд эксперта'},
 company:{...services.corporate,name:'Корпоративная платформа'},
 commerce:{...services.shop,name:'Онлайн-магазин'},
 launch:{...services.landing,name:'Продуктовый лендинг'},
-tech:{...services.technology,name:'Технологический бизнес'}
+tech:{...services.technology,name:'Технологический бизнес'},
+custom:{...services.custom,name:'Индивидуальный цифровой проект'}
 };
 let activeService='Общий запрос';
 function openModal(){modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
