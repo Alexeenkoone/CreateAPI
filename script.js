@@ -52,7 +52,8 @@ custom:{kicker:'CUSTOM DIGITAL / SMART SERVICE',headline:'Сервис, кото
 };
 function renderProject(d,service,key){
  activeService=service||d.name;
- const previewKey=({business:'expert',corporate:'company',shop:'commerce',landing:'launch',technology:'tech'})[key]||key;\n const s=showcaseContent[previewKey]||showcaseContent.custom;
+ const previewKey=({business:'expert',corporate:'company',shop:'commerce',landing:'launch',technology:'tech'})[key]||key;;
+ const s=showcaseContent[previewKey]||showcaseContent.custom;
  document.getElementById('demo-tag').textContent=d.tag;
  const isShop=key==='commerce';
  content.innerHTML=`<div class="mini-site showcase-site">
