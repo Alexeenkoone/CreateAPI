@@ -2,4 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://alexeenkoone.github.io/CreateAPI/</loc></url>
   <url><loc>https://alexeenkoone.github.io/CreateAPI/en/</loc></url>
+  <url><loc>https://alexeenkoone.github.io/CreateAPI/portfolio/</loc></url>
+  <url><loc>https://alexeenkoone.github.io/CreateAPI/projects/expert.html</loc></url>
+  <url><loc>https://alexeenkoone.github.io/CreateAPI/projects/company.html</loc></url>
+  <url><loc>https://alexeenkoone.github.io/CreateAPI/projects/commerce.html</loc></url>
+  <url><loc>https://alexeenkoone.github.io/CreateAPI/projects/launch.html</loc></url>
+  <url><loc>https://alexeenkoone.github.io/CreateAPI/projects/tech.html</loc></url>
+  <url><loc>https://alexeenkoone.github.io/CreateAPI/projects/custom.html</loc></url>
 </urlset>
