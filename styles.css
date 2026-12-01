@@ -38,3 +38,24 @@
  .liquid-orb{width:min(310px,88%)}
  nav{gap:14px}
 }
+
+/* Portfolio and mini-site refinement */
+.lang-link{color:#d8d2ff;text-decoration:none;border:1px solid #44425f;border-radius:30px;padding:8px 13px;font-size:11px;font-weight:800;letter-spacing:.08em}
+.lang-link:hover{border-color:#9c8cff;color:#fff}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.portfolio-card{min-height:220px;padding:23px;border:1px solid #373452;border-radius:18px;background:linear-gradient(145deg,#17182eaa,#0e1020dd);color:var(--text);text-align:left;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;cursor:pointer;font:inherit;transition:transform .35s,border-color .3s,background .3s;animation:portfolioIn .65s both}
+.portfolio-card:nth-child(2){animation-delay:.06s}.portfolio-card:nth-child(3){animation-delay:.12s}.portfolio-card:nth-child(4){animation-delay:.18s}.portfolio-card:nth-child(5){animation-delay:.24s}.portfolio-card:nth-child(6){animation-delay:.30s}.portfolio-card:nth-child(7){animation-delay:.36s}
+.portfolio-card:hover{transform:translateX(7px);border-color:#927bff;background:linear-gradient(145deg,#242044,#111326)}
+.portfolio-index{font-size:9px;letter-spacing:.16em;color:#a99aff;font-weight:800}
+.portfolio-symbol{font-size:48px;color:#b9a7ff;text-shadow:0 0 30px #9777ff55;align-self:center}
+.portfolio-card b{font-size:17px}
+.portfolio-card>span:last-child{font-size:11px;color:#aaa6c1;line-height:1.6}
+.portfolio-disclaimer{margin-top:20px;max-width:800px;color:#85829e;font-size:11px;line-height:1.8}
+@keyframes portfolioIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+.mini-intro{padding:10px 4px 18px}.mini-intro h3{font-size:25px;margin:9px 0;color:#1b1930}.mini-intro p{font-size:12px;color:#777;line-height:1.7;max-width:560px}
+.mini-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.mini-benefits>div{background:#eeecf5;border:1px solid #e1deeb;padding:16px;border-radius:12px;display:flex;flex-direction:column;gap:8px}
+.mini-benefits b{font-size:11px;color:#27233f}.mini-benefits span{font-size:10px;line-height:1.6;color:#777}
+.mini-bottom-cta{margin:8px 0 12px}
+@media(max-width:760px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-card{min-height:190px;padding:17px}.mini-benefits{grid-template-columns:1fr}}
+@media(max-width:430px){.portfolio-grid{grid-template-columns:1fr}.portfolio-card{min-height:170px}.lang-link{padding:7px 10px}}
