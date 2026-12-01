@@ -52,12 +52,12 @@ custom:{kicker:'CUSTOM DIGITAL / SMART SERVICE',headline:'Сервис, кото
 };
 function renderProject(d,service,key){
  activeService=service||d.name;
- const s=showcaseContent[key]||showcaseContent.custom;
+ const previewKey=({business:'expert',corporate:'company',shop:'commerce',landing:'launch',technology:'tech'})[key]||key;\n const s=showcaseContent[previewKey]||showcaseContent.custom;
  document.getElementById('demo-tag').textContent=d.tag;
  const isShop=key==='commerce';
  content.innerHTML=`<div class="mini-site showcase-site">
  <header class="showcase-nav"><strong>${key==='company'?'NORTHLINE':key==='commerce'?'FORMA':key==='launch'?'FLOW':key==='tech'?'DATAWISE':key==='custom'?'SMART SERVICE':'MARIA VOLKOVA'}</strong><nav>${['Главная','Возможности','О проекте','Контакты'].map((x,i)=>`<a href="#showcase-${i}">${x}</a>`).join('')}</nav><span class="showcase-mark">✦</span></header>
- <section class="showcase-hero" id="showcase-0"><div class="showcase-copy"><span class="showcase-kicker">${s.kicker}</span><h2>${s.headline}</h2><h3>${s.subhead}</h3><p>${s.intro}</p><button class="demo-cta" id="demoAction">Обсудить такой сайт ↗</button></div><div class="showcase-art showcase-art-${key}"><span>${key==='commerce'?'FORMA':key==='tech'?'DATA':key==='launch'?'FLOW':key==='company'?'NORTH':key==='custom'?'SMART':'MV'}</span><i></i><b></b></div></section>
+ <section class="showcase-hero" id="showcase-0"><div class="showcase-copy"><span class="showcase-kicker">${s.kicker}</span><h2>${s.headline}</h2><h3>${s.subhead}</h3><p>${s.intro}</p><button class="demo-cta" id="demoAction">Обсудить такой сайт ↗</button></div><div class="showcase-art showcase-art-${previewKey}"><span>${key==='commerce'?'FORMA':key==='tech'?'DATA':key==='launch'?'FLOW':key==='company'?'NORTH':key==='custom'?'SMART':'MV'}</span><i></i><b></b></div></section>
  <div class="showcase-stats">${s.stats.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
  <section class="showcase-section" id="showcase-1"><span class="showcase-kicker">WHAT YOU GET</span><h3>${s.section}</h3><div class="showcase-items">${s.items.map((x,i)=>`<article><span>0${i+1}</span><b>${x[0]}</b><p>${x[1]}</p>${isShop&&i===0?'<button type="button" class="showcase-small-action" data-cart="1">Добавить в корзину</button>':''}</article>`).join('')}</div><p class="showcase-interaction" id="showcaseFeedback" aria-live="polite">${isShop?'Нажмите «Добавить в корзину», чтобы проверить действие карточки товара.':'Структура и содержание адаптируются под задачи вашего бизнеса.'}</p></section>
  <section class="showcase-bottom" id="showcase-2"><div><span class="showcase-kicker">LET’S WORK TOGETHER</span><h3>${s.closing}</h3><p>Это авторская концепция Create-API. Состав, визуальный стиль и функции финального сайта согласуем под ваш бизнес.</p></div><button class="demo-cta" id="demoActionBottom">Заказать похожий сайт ↗</button></section>
