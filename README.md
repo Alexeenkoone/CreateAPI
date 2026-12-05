@@ -1,38 +1,25 @@
 # Create-API — Cosmic Future
 
-## Что сохранено и обновлено
-- Главная страница, её композиция, космический фон, палитра, типографика, орбиты и исходное изображение сферы сохранены.
-- «Кристалл» вынесен из основного потока в отдельную вкладку «Портфолио» и ведёт на действующий сайт: https://kristal-clining.pages.dev/.
-- Добавлены отдельные карточки авторских концепций портфолио с плавным последовательным появлением.
-- Шесть направлений услуг открывают содержательные мини-сайты: сайт-визитка, корпоративный сайт, интернет-магазин, продающий лендинг, сайт технологического бизнеса и индивидуальный цифровой проект.
-- В каждом мини-сайте есть описание структуры, преимущества и кнопки заказа с формой.
-- Формы запрашивают имя, способ связи, контакт и комментарий; тип услуги подставляется автоматически. Telegram принимает @username, WhatsApp — телефон с кодом страны, звонок — номер телефона.
-- Удалены служебные подписи и формулировки, вводящие посетителя в заблуждение.
-- Добавлена отдельная английская страница /en/ с собственными метаданными и hreflang.
-- SEO: canonical, Open Graph, robots.txt и sitemap.xml настроены для GitHub Pages URL проекта.
+Production site: https://createapi.pages.dev/
 
-## Проекты в портфолио
-«Кристалл» — реальный опубликованный проект. Остальные карточки — авторские концепции Create-API, не приписываются вымышленным клиентам.
+## Project
+- Static HTML, CSS and JavaScript. No build step is required.
+- Cloudflare Pages output directory: repository root (`/`).
+- Main pages: Russian home page, English page at `/en/`, portfolio at `/portfolio/`, and concept pages in `/projects/`.
 
-## Важно о заявках
-Сейчас форма выполняет клиентскую проверку и показывает, что заявка подготовлена, но НЕ отправляет и НЕ сохраняет её. Для реального приёма заявок требуется серверный обработчик и Telegram-бот. Токен бота нельзя помещать в script.js, HTML или другие публичные файлы.
+## Current deployment status
+The Cloudflare Pages project exists, but its GitHub integration was found disconnected during the latest check. Commits to `main` therefore must not be assumed to publish automatically until the integration is reconnected and a deployment is verified.
 
-### Подключение Telegram-заявок через Cloudflare Worker
-1. Создайте бота через @BotFather и закройте токен от публичного доступа.
-2. Создайте приватную группу заявок, добавьте бота и получите chat ID.
-3. В Cloudflare Dashboard создайте Worker и добавьте BOT_TOKEN и CHAT_ID как Secrets/Variables Worker.
-4. Worker должен принимать POST JSON-поля name, service, method, contact, comment; проверять типы и длины, применять rate limiting и отправлять сообщение через Telegram Bot API sendMessage.
-5. Подключите адрес Worker в script.js через fetch, настройте CORS только для домена сайта, защиту от спама (Turnstile/honeypot) и проверяйте response.ok.
-6. Показывайте сообщение об успешной отправке только после подтверждения Worker. До этого форма должна сообщать, что данные не отправлены.
-7. Добавьте политику конфиденциальности и понятное согласие на обработку контактных данных.
+## Contact form status
+The current form performs browser-side validation only. It does not send or store enquiries. A server-side handler must be deployed and tested before the form can claim successful delivery.
 
-## Публикация через GitHub Pages
-1. В репозитории включите Settings → Pages → Deploy from a branch → main → /(root), если публикация должна идти из main.
-2. После слияния обновлений проверьте главную и /en/.
-3. Если используете Cloudflare Pages, подключите репозиторий; для статического сайта build command оставьте пустой, output directory — /.
-4. Используйте адрес проекта https://alexeenkoone.github.io/CreateAPI/ как базовый canonical до подключения собственного домена.
+## Secure backend requirements
+- Keep Telegram bot credentials only in Cloudflare Worker secrets. Never commit tokens to this repository or share them in chat.
+- Validate request origin, method, field lengths, attachment count, MIME type and file size on the server.
+- Add spam protection and rate limiting.
+- For uploaded files, use private object storage or a carefully size-limited Telegram document delivery flow. Do not expose private uploads through public static URLs.
+- Show a success state only after the backend confirms delivery.
 
 ## SEO
-- Sitemap: https://alexeenkoone.github.io/CreateAPI/sitemap.xml
-- Добавьте сайт в Google Search Console и Bing Webmaster Tools, подтвердите ресурс и отправьте sitemap.
-- Индексация и позиции не гарантируются поисковыми системами; они зависят от полезности страниц, конкуренции, ссылок, технического состояния и дальнейшего развития сайта.
+- Canonical URLs, language alternates, Open Graph URLs, sitemap and robots.txt use the production Cloudflare Pages domain.
+- Search engine indexing and ranking are not guaranteed. Verify the domain in Google Search Console and Bing Webmaster Tools and submit `https://createapi.pages.dev/sitemap.xml`.
